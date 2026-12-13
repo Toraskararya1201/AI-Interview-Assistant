@@ -1,6 +1,7 @@
 
 import streamlit as st
 from llm import generate_response
+from database import save_session
 
 st.set_page_config(
     page_title="AI Interview Assistant",
@@ -50,16 +51,26 @@ if submitted:
     else:
         try:
             with st.spinner("Preparing your questions..."):
+
                 questions = generate_response(
                     topic.strip(),
                     difficulty,
                     num_questions
                 )
 
-            st.session_state.questions = questions
-            st.success("Your questions are ready!")
+                session_id = save_session(
+                    topic.strip(),
+                    difficulty,
+                    questions
+                )
 
-        except ValueError as error:
+            st.session_state.questions = questions
+            st.session_state.session_id = session_id
+
+            st.success("Questions generated and saved successfully!")
+            st.caption(f"Session ID: {session_id}")
+
+        except (ValueError, RuntimeError) as error:
             st.error(str(error))
 
         except Exception:
