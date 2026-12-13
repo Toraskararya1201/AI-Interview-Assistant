@@ -13,7 +13,7 @@ from prompts import (
 
 load_dotenv()
 
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 VALID_DIFFICULTIES = ["Beginner", "Intermediate", "Advanced"]
 MAX_ANSWER_CHARS = 3000
 
@@ -61,8 +61,7 @@ def _friendly_error(error):
         return messages[status]
     if isinstance(status, int) and status >= 500:
         return "Gemini is busy right now. Please try again."
-    return "Could not reach Gemini. Check your internet connection."
-
+    return f"Gemini call failed: {type(error).__name__}: {error}"
 
 def _ask_llm(prompt, schema):
     """Send a prompt and return a validated object of type `schema`."""
@@ -79,8 +78,9 @@ def _ask_llm(prompt, schema):
                     "mime_type": "application/json",
                     "schema": schema.model_json_schema(),
                 },
+                generation_config={"thinking_level": "low"},
                 store=False,
-                timeout=60,
+                timeout=120,
             )
         except Exception as error:
             raise LLMError(_friendly_error(error)) from error
@@ -91,7 +91,6 @@ def _ask_llm(prompt, schema):
             continue
 
     raise LLMError("The model returned an invalid response. Please try again.")
-
 
 def generate_response(topic, difficulty, num_questions, previous=()):
     if not isinstance(topic, str) or not topic.strip():

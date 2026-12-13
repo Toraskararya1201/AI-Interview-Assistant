@@ -62,3 +62,14 @@ def get_session_by_id(session_id):
         })
     except InvalidId:
         return None
+
+def save_evaluation(session_id, index, user_answer, evaluation):
+    from bson import ObjectId
+
+    sessions_collection.update_one(
+        {"_id": ObjectId(session_id)},
+        {"$set": {
+            f"questions.{index}.user_answer": user_answer,
+            f"questions.{index}.evaluation": evaluation
+        }}
+    )
