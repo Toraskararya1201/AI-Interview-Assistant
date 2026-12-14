@@ -1,82 +1,123 @@
+# AI Interview Assistant 🤖
 
-# AI Interview Assistant
+An AI-powered interview preparation application built using Python, Streamlit, Gemini API and MongoDB. It helps users practice technical interviews through personalized question generation and automated answer evaluation.
 
-A Streamlit-based application designed to help users
-prepare for technical interviews.
+## 🚀 Features
 
-## Features
+- **Topic-Based Practice:** Generate technical interview questions based on selected topics and difficulty levels.
+- **Resume-Based Practice:** Upload a PDF resume to extract technical skills and generate personalized questions.
+- **AI Answer Evaluation:** Evaluate answers using Gemini and receive scores, strengths and improvement suggestions.
+- **Dashboard:** Track interview performance and evaluation statistics.
+- **Session History:** Store and review previous interview sessions.
+- **Structured Responses:** Use Pydantic to validate AI-generated responses.
 
-- Enter any technical topic.
-- Select Beginner, Intermediate, or Advanced difficulty.
-- Choose the number of questions.
-- View questions with expected answers.
-- View practical examples.
-- Explore follow-up questions.
-- Input validation and error handling.
+## 🛠️ Tech Stack
 
-## Technology Stack
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | User interface |
+| Google Gemini API | Question generation and answer evaluation |
+| MongoDB | Session and evaluation storage |
+| PyMongo | MongoDB integration |
+| Pydantic | Data validation |
+| PyPDF | PDF resume text extraction |
+| python-dotenv | Environment variable management |
 
-- Python
-- Streamlit
-- Git and GitHub
-- Python unittest
+## 📁 Project Structure
 
-## Project Structure
-
+```text
 AI-Interview-Assistant/
 │
 ├── app.py
 ├── llm.py
-├── mock_llm.py
 ├── prompts.py
-├── test_llm.py
+├── database.py
+├── resume_parser.py
+├── skill_extractor.py
 ├── requirements.txt
-├── .gitignore
+├── .env
 └── README.md
+```
 
-## Installation
+## ⚙️ Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the repository
 
-   git clone https://github.com/Toraskararya1201/AI-Interview-Assistant
+```bash
+git clone <your-github-repository-url>
+cd AI-Interview-Assistant
+```
 
-2. Navigate to the project:
+### 2. Create a virtual environment
 
-   cd AI-Interview-Assistant
+```bash
+python -m venv venv
+```
 
-3. Create a virtual environment:
+Activate it:
 
-   python -m venv venv
+**Windows**
+```bash
+venv\Scripts\activate
+```
 
-4. Activate the environment:
+### 3. Install dependencies
 
-   Windows:
-   venv\Scripts\activate
+```bash
+pip install -r requirements.txt
+```
 
-5. Install dependencies:
+### 4. Configure environment variables
 
-   pip install -r requirements.txt
+Create a `.env` file in the project root and add the credentials required by your application.
 
-## Run the Application
+```env
+GEMINI_API_KEY=your_gemini_api_key
+MONGODB_URI=your_mongodb_connection_string
+```
 
+Make sure the variable names match those used in your Python files.
+
+### 5. Run the application
+
+```bash
 streamlit run app.py
+```
 
-## Run Tests
+The application will open in your browser.
 
-python -m unittest -v test_llm.py
+## 🔄 Application Workflow
 
-## Current Implementation
+1. Select a technical topic and difficulty level or upload a resume.
+2. Generate personalized interview questions using Gemini.
+3. Submit answers for AI-powered evaluation.
+4. Review scores, strengths and improvement suggestions.
+5. Track performance through the dashboard and session history.
 
-The current version uses a mock response generator
-to demonstrate the application workflow locally.
+## ⚠️ Current Limitations
 
-It does not currently generate answers using a live
-LLM API.
+- Question and evaluation quality depends on the LLM response.
+- Skill extraction currently uses keyword-based matching.
+- Scanned PDFs require OCR support for text extraction.
+- Gemini API availability and usage limits may affect functionality.
 
-## Future Improvements
+## 🔮 Future Improvements
 
-- Integrate a permitted LLM API.
-- Generate context-aware interview questions.
-- Add question categories.
-- Save interview practice history.
-- Add user feedback and evaluation.
+- OCR support for scanned resumes.
+- More advanced resume skill extraction.
+- Reference-based answer evaluation.
+- Enhanced performance analytics.
+- RAG-based interview preparation using verified learning resources.
+
+## 🔐 Security
+
+- Store API keys and database credentials in environment variables.
+- Never commit `.env` files or expose credentials publicly.
+- Restrict access to database credentials.
+
+## 👩‍💻 Author
+
+**Arya Toraskar**
+
+Built as a practical project to explore Generative AI, LLM integration, Python application development and database management.
